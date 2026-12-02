@@ -11,6 +11,12 @@ const envSchema = z.object({
   RESEND_API_KEY: z.string().optional(),
   RESEND_FROM_EMAIL: z.string().optional(),
   PUBLIC_APP_URL: z.string().url().optional(),
+  // Demo page at "/" and the seeded "kody-website" site. Off by default: an internal deployment only serves
+  // /widget.js, /api and /admin. Set KODY_DEMO=true to bring the public demo back.
+  KODY_DEMO: z
+    .enum(["true", "false", "1", "0"])
+    .default("false")
+    .transform((v) => v === "true" || v === "1"),
 });
 
 export type Env = z.infer<typeof envSchema>;

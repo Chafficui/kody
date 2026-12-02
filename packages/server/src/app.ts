@@ -29,6 +29,8 @@ export interface AppDependencies {
   db: Database.Database;
   rateLimiter?: RateLimiter;
   conversationStore?: ConversationStore;
+  /** Serve the public demo page at "/" (default true for tests/dev; the server entry passes env.KODY_DEMO). */
+  demo?: boolean;
 }
 
 export function createApp(
@@ -84,6 +86,13 @@ export function createApp(
   app.use("/api/admin/sites", adminAuth, createAdminScrapingRouter(scrapeStore));
   app.use("/api/admin/users", adminAuth, createAdminUsersRouter(authService));
   app.use("/api/admin/logs", adminAuth, createAdminLogsRouter());
+
+  // Internal deployment (demo off): "/" only points to the admin dashboard. Registered first, so the demo page below is never reached.
+  if (deps.demo === false) {
+    app.get("/", (_req, res) => {
+      res.redirect(302, "/admin/");
+    });
+  }
 
   // Demo page
   app.get("/", (_req, res) => {

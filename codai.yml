@@ -1,0 +1,18 @@
+# Kody – interner Chat-Dienst (nur Widget, Chat-API und Admin; keine öffentliche Website)
+# Genutzt z. B. von nyktelia.de: <script src="https://<diese-adresse>/widget.js" data-site-id="nyktelia" async></script>
+services:
+  web:
+    build: .
+    dockerfile: Dockerfile.server
+    port: 3456
+    healthPath: /health
+    volumes:
+      kody: /data            # kody.db (Sites, Admin-Nutzer, Gespräche)
+    env:
+      NODE_ENV: production
+      DATABASE_PATH: /data/kody.db
+      KODY_DEMO: "false"     # keine Demo-Seite unter "/", keine Demo-Site „kody-website“
+      # Secrets im up-Dashboard bzw. per up_set_secret: ADMIN_EMAIL, ADMIN_PASSWORD (mind. 8 Zeichen; legt beim ersten Start den Admin an)
+      # optional: RESEND_API_KEY, RESEND_FROM_EMAIL (Ticket-Mails), PUBLIC_APP_URL
+
+realtime: true               # Chat-Antworten kommen als Server-Sent Events

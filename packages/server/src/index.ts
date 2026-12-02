@@ -7,7 +7,7 @@ logStore.install();
 
 const env = loadEnv();
 const db = getDb(env.DATABASE_PATH);
-const app = createApp({ db });
+const app = createApp({ db, demo: env.KODY_DEMO });
 
 if (env.ADMIN_EMAIL && env.ADMIN_PASSWORD) {
   app.authService.ensureAdminExists(env.ADMIN_EMAIL, env.ADMIN_PASSWORD).then((created) => {
@@ -17,7 +17,8 @@ if (env.ADMIN_EMAIL && env.ADMIN_PASSWORD) {
   });
 }
 
-const existing = app.siteStore.getSiteConfig("kody-website");
+// The demo site is only seeded when KODY_DEMO is on (internal deployments start without it)
+const existing = env.KODY_DEMO ? app.siteStore.getSiteConfig("kody-website") : true;
 if (!existing) {
   try {
     app.siteStore.createSite({

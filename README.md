@@ -136,6 +136,14 @@ pnpm test -- --watch  # watch mode
 | `ADMIN_PASSWORD` | — | Initial admin user password (first boot) |
 | `NODE_ENV` | `development` | Environment |
 
+## Internal deployment (up)
+
+`codai.yml` deploys only the Kody server (widget, chat API, admin) – no public website. With `KODY_DEMO=false` (the default) `/` redirects to `/admin/` and the demo site `kody-website` is not created; set `KODY_DEMO=true` to bring the demo page back. Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` as secrets, then create one site per website in the admin and embed:
+
+```html
+<script src="https://<kody-host>/widget.js" data-site-id="<site-id>" async></script>
+```
+
 ## Docker
 
 **Development** (with Ollama):
